@@ -1,0 +1,55 @@
+print("MONICA LOPEZ")
+print("HORAS LABORALES SEMANALES")
+
+Meta = 40
+
+recursos = []
+
+for i in range(4):
+    nombre = input(f"\nIngresa el nombre del trabajador {i+1}: ")
+
+    while True:
+        entrada = input("Ingresa las horas de lunes a viernes separadas por coma: ")
+
+        try:
+            horas_dia = [float(hora) for hora in entrada.split(",")]
+
+            if len(horas_dia) != 5:
+                raise ValueError("Debes ingresar exactamente 5 valores.")
+
+            if any(hora < 0 for hora in horas_dia):
+                raise ValueError("Las horas no pueden ser negativas.")
+
+            break
+
+        except ValueError as e:
+            print(f"Error: {e}. Intenta nuevamente.")
+
+    recursos.append([nombre] + horas_dia)
+
+def calcular_jornada(recurso):
+
+    total = sum(recurso[1:])
+
+    if total > Meta:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+
+    return total, clasificacion
+
+print("\nRESULTADOS SEMANALES")
+
+for trabajador in recursos:
+
+    total, clasificacion = calcular_jornada(trabajador)
+
+    print("\nTrabajador:", trabajador[0])
+    print("Total de horas:", total)
+    print("Clasificación:", clasificacion)
+
+
+
+
+ 
+
